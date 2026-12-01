@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061912">
+  <title>Vergüenza — una emoción humana</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --fondo: #061912;
+      --panel: rgba(13, 43, 31, 0.84);
+      --verde: #8dffb0;
+      --verde-suave: #b7ffd0;
+      --texto: #edf8ef;
+      --muted: #b4c9ba;
+      --borde: rgba(141, 255, 176, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--texto);
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(32, 132, 75, .24), transparent 38%),
+        radial-gradient(ellipse at 85% 34%, rgba(24, 91, 62, .2), transparent 34%),
+        var(--fondo);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .stars, .stars::before, .stars::after {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 10% 18%, #d7ffe2 90%, transparent),
+        radial-gradient(2px 2px at 72% 13%, #aaffc2 90%, transparent),
+        radial-gradient(1px 1px at 90% 44%, #fff 90%, transparent),
+        radial-gradient(1px 1px at 30% 67%, #c4ffd4 90%, transparent),
+        radial-gradient(2px 2px at 55% 83%, #aaffc2 90%, transparent),
+        radial-gradient(1px 1px at 82% 78%, #fff 90%, transparent);
+      opacity: .7;
+    }
+
+    .stars::before {
+      transform: translate(20px, 30px) scale(1.3);
+      opacity: .45;
+    }
+
+    .stars::after {
+      transform: translate(-12px, -18px) scale(.8);
+      opacity: .35;
+    }
+
+    header, main, footer {
+      width: min(1050px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    header {
+      padding: 78px 0 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--verde);
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: .78rem;
+      font-weight: 750;
+    }
+
+    h1 {
+      margin: 12px 0;
+      color: var(--verde-suave);
+      font-size: clamp(2.7rem, 8vw, 5.5rem);
+      line-height: 1.05;
+      text-shadow: 0 0 28px rgba(104, 255, 151, .2);
+    }
+
+    header p {
+      max-width: 650px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .orb {
+      display: grid;
+      place-items: center;
+      width: 92px;
+      height: 92px;
+      margin: 28px auto 0;
+      border: 1px solid var(--borde);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #b4ffd0, #22834f 36%, #0b3422 72%);
+      box-shadow: 0 0 42px rgba(90, 255, 139, .2);
+      font-size: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card, .quiz {
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      background: var(--panel);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, .16);
+      backdrop-filter: blur(8px);
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card h2, .quiz h2 {
+      margin: 0 0 10px;
+      color: var(--verde);
+      font-size: 1.22rem;
+    }
+
+    .card p, .card ul {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card ul { padding-left: 1.2rem; }
+    .card li + li { margin-top: 7px; }
+
+    .quote {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(20, 72, 46, .92), rgba(10, 35, 26, .92));
+    }
+
+    blockquote {
+      margin: 8px 0 0;
+      color: var(--verde-suave);
+      font-size: clamp(1.25rem, 3vw, 1.8rem);
+      font-style: italic;
+    }
+
+    .quiz {
+      margin: 28px 0 56px;
+      padding: clamp(22px, 5vw, 38px);
+    }
+
+    .quiz-intro { color: var(--muted); }
+
+    .question {
+      padding: 18px 0;
+      border-top: 1px solid var(--borde);
+    }
+
+    .question p {
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 7px 10px;
+      border-radius: 9px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    label:hover { background: rgba(141, 255, 176, .07); }
+    input { accent-color: #69e994; margin-top: 5px; }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      color: #062013;
+      background: var(--verde);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(141, 255, 176, .28);
+    }
+
+    #resultado {
+      min-height: 1.6em;
+      margin: 16px 0 0;
+      color: var(--verde-suave);
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 0 0 28px;
+      color: #82988a;
+      text-align: center;
+      font-size: .88rem;
+    }
+
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .quote { grid-column: auto; }
+      header { padding-top: 54px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header>
+    <div class="eyebrow">Explorando el universo interior</div>
+    <h1>La vergüenza</h1>
+    <p>Una emoción social que puede resultar incómoda, pero que también nos ayuda a entender cómo nos relacionamos con los demás.</p>
+    <div class="orb" aria-hidden="true">✦</div>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="Información sobre la vergüenza">
+      <article class="card">
+        <h2>¿Qué es?</h2>
+        <p>Es una emoción autoconsciente que aparece cuando sentimos que hemos hecho algo incorrecto o que hay algo de nosotros que podría ser juzgado negativamente. Suele venir acompañada de la sensación de querer escondernos o pasar desapercibidos.</p>
+      </article>
+
+      <article class="card">
+        <h2>¿De qué emoción básica proviene?</h2>
+        <p>No existe una única emoción básica de la que la vergüenza provenga siempre. A menudo se relaciona con el <strong>miedo</strong>, especialmente el miedo al rechazo o a la evaluación negativa. También puede mezclarse con tristeza, culpa o enojo.</p>
+      </article>
+
+      <article class="card">
+        <h2>Origen</h2>
+        <p>Se desarrolla con la conciencia de uno mismo y la capacidad de imaginar cómo nos ven otras personas. Influyen el aprendizaje, las normas familiares y culturales, y las experiencias de aceptación, crítica o rechazo. Sentir vergüenza no significa que haya algo malo en nosotros.</p>
+      </article>
+
+      <article class="card">
+        <h2>Manifestaciones</h2>
+        <ul>
+          <li><strong>En el cuerpo:</strong> rubor, calor, tensión, mirada baja o sensación de encogerse.</li>
+          <li><strong>En los pensamientos:</strong> “van a pensar mal de mí” o “no debería haber hecho eso”.</li>
+          <li><strong>En la conducta:</strong> evitar, guardar silencio, disculparse o querer desaparecer.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Función</h2>
+        <p>Puede avisarnos de que algo importante para nosotros —como pertenecer, ser aceptados o actuar según nuestros valores— parece estar en riesgo. En ocasiones nos impulsa a reparar una situación; si es muy intensa o frecuente, puede limitar nuestra expresión y bienestar.</p>
+      </article>
+
+      <article class="card">
+        <h2>¿Cómo gestionarla?</h2>
+        <ul>
+          <li>Ponerle nombre a lo que sentimos y respirar con calma.</li>
+          <li>Separar una acción que lamentamos de nuestro valor como personas.</li>
+          <li>Preguntarnos si estamos ante un error real o ante el temor al juicio.</li>
+          <li>Hablar con alguien de confianza y, si hace falta, reparar el daño.</li>
+          <li>Tratarte con la misma comprensión que ofrecerías a otra persona.</li>
+        </ul>
+      </article>
+
+      <article class="card quote">
+        <h2>Una frase en primera persona</h2>
+        <blockquote>“Siento vergüenza, pero esta emoción no define quién soy; puedo escucharla y seguir adelante.”</blockquote>
+      </article>
+    </section>
+
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Quiz: explora lo que aprendiste</h2>
+      <p class="quiz-intro">Elige una respuesta para cada pregunta y comprueba tu resultado.</p>
+
+      <form id="quiz-form">
+        <div class="question">
+          <p>1. ¿Cómo se suele clasificar la vergüenza?</p>
+          <label><input type="radio" name="p1" value="a"> Como una emoción autoconsciente y social.</label>
+          <label><input type="radio" name="p1" value="b"> Como una emoción que solo aparece al dormir.</label>
+          <label><input type="radio" name="p1" value="c"> Como una sensación física sin pensamientos.</label>
+        </div>
+
+        <div class="question">
+          <p>2. ¿Con qué emoción básica se relaciona a menudo?</p>
+          <label><input type="radio" name="p2" value="a"> Sorpresa, siempre y exclusivamente.</label>
+          <label><input type="radio" name="p2" value="b"> Miedo, por ejemplo al rechazo o al juicio.</label>
+          <label><input type="radio" name="p2" value="c"> Alegría, en todos los casos.</label>
+        </div>
+
+        <div class="question">
+          <p>3. ¿Qué puede influir en su origen?</p>
+          <label><input type="radio" name="p3" value="a"> Solo el clima.</label>
+          <label><input type="radio" name="p3" value="b"> El aprendizaje, las normas y las experiencias sociales.</label>
+          <label><input type="radio" name="p3" value="c"> Únicamente la edad adulta.</label>
+        </div>
+
+        <div class="question">
+          <p>4. ¿Cuál puede ser una manifestación corporal de la vergüenza?</p>
+          <label><input type="radio" name="p4" value="a"> Rubor o mirada baja.</label>
+          <label><input type="radio" name="p4" value="b"> Crecimiento inmediato.</label>
+          <label><input type="radio" name="p4" value="c"> Pérdida permanente de la voz.</label>
+        </div>
+
+        <div class="question">
+          <p>5. ¿Qué estrategia puede ayudar a gestionarla?</p>
+          <label><input type="radio" name="p5" value="a"> Fingir que nunca sentimos nada.</label>
+          <label><input type="radio" name="p5" value="b"> Juzgarnos con más dureza.</label>
+          <label><input type="radio" name="p5" value="c"> Nombrar la emoción y tratarnos con comprensión.</label>
+        </div>
+
+        <button type="submit">Ver mi resultado</button>
+        <button type="reset" id="reiniciar" hidden>Intentarlo de nuevo</button>
+        <p id="resultado" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Cuidar de nuestras emociones también forma parte del viaje.
+  </footer>
+
+  <script>
+    const formulario = document.querySelector("#quiz-form");
+    const resultado = document.querySelector("#resultado");
+    const botonReiniciar = document.querySelector("#reiniciar");
+    const respuestas = { p1: "a", p2: "b", p3: "b", p4: "a", p5: "c" };
+
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const datos = new FormData(formulario);
+      const sinResponder = Object.keys(respuestas).filter((pregunta) => !datos.get(pregunta));
+
+      if (sinResponder.length) {
+        resultado.textContent = "Responde todas las preguntas para ver tu resultado.";
+        return;
+      }
+
+      const aciertos = Object.entries(respuestas)
+        .filter(([pregunta, respuesta]) => datos.get(pregunta) === respuesta)
+        .length;
+
+      const mensaje = aciertos === 5
+        ? "¡Excelente! Has acertado las 5 preguntas. 🌟"
+        : `Has acertado ${aciertos} de 5. ¡Buen trabajo explorando el tema!`;
+
+      resultado.textContent = mensaje;
+      botonReiniciar.hidden = false;
+    });
+
+    botonReiniciar.addEventListener("click", () => {
+      resultado.textContent = "";
+      botonReiniciar.hidden = true;
+    });
+  </script>
+</body>
+</html>
